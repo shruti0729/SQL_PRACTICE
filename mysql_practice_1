@@ -1,1 +1,43 @@
 
+-- Sample project data
+INSERT IGNORE INTO project (project_id, project_name, budget) VALUES
+(201, 'E-Commerce App', 200000.00),
+(202, 'HR Management', 100000.00),
+(203, 'Banking System', 300000.00),
+(204, 'Marketing Website', 80000.00);
+
+-- Sample employee-project assignments
+INSERT IGNORE INTO employee_project (employee_id, project_id, assigned_date) VALUES
+(101, 201, '2025-01-10'),
+(102, 201, '2025-01-10'),
+(103, 202, '2025-02-15'),
+(104, 202, '2025-02-15'),
+(105, 203, '2025-03-01'),
+(106, 203, '2025-03-01'),
+(107, 201, '2025-03-10'),
+(108, 204, '2025-04-01'),
+(101, 203, '2025-04-10'),
+(102, 204, '2025-04-15');
+
+-- Verification queries
+SELECT * FROM department;
+SELECT * FROM employee;
+SELECT * FROM project;
+SELECT * FROM employee_project;
+
+-- Example JOIN: show each employee's department and project
+SELECT
+    e.employee_name,
+    d.department_name,
+    p.project_name,
+    p.budget,
+    ep.assigned_date
+FROM employee AS e
+JOIN department AS d
+    ON e.department_id = d.department_id
+JOIN employee_project AS ep
+    ON e.employee_id = ep.employee_id
+JOIN project AS p
+    ON ep.project_id = p.project_id
+ORDER BY e.employee_id, p.project_id;
+
