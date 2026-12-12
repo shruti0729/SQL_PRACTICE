@@ -1,0 +1,70 @@
+USE company_project;
+CREATE TABLE isolation_demo (
+    id INT PRIMARY KEY,
+    employee_name VARCHAR(100),
+    salary DECIMAL(10,2)
+);
+INSERT INTO isolation_demo VALUES
+(1, 'Aarav', 60000),
+(2, 'Priya', 75000);
+SELECT * FROM isolation_demo;
+SET SESSION TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+
+START TRANSACTION;
+
+SELECT * FROM isolation_demo
+WHERE id = 1;
+START TRANSACTION;
+
+UPDATE isolation_demo
+SET salary = 50000
+WHERE id = 1;
+SELECT * FROM isolation_demo
+WHERE id = 1;
+ROLLBACK;
+COMMIT;
+SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+START TRANSACTION;
+
+SELECT salary
+FROM isolation_demo
+WHERE id = 1;
+SELECT salary
+FROM isolation_demo
+WHERE id = 1;
+SELECT salary
+FROM isolation_demo
+WHERE id = 1;
+SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+START TRANSACTION;
+
+SELECT salary
+FROM isolation_demo
+WHERE id = 1;
+SELECT * FROM isolation_demo
+WHERE id = 1;
+UPDATE isolation_demo
+SET salary = 60000
+WHERE id = 1;
+COMMIT;
+SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+START TRANSACTION;
+
+SELECT salary
+FROM isolation_demo
+WHERE id = 1;
+START TRANSACTION;
+
+UPDATE isolation_demo
+SET salary = 55000
+WHERE id = 1;
+
+COMMIT;
+SELECT salary
+FROM isolation_demo
+WHERE id = 1;
+
+
